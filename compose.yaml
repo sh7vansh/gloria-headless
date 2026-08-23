@@ -17,7 +17,7 @@ services:
     shm_size: '2gb'
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "curl -s http://localhost:9222/json/version > /dev/null && curl -s http://localhost:8787 > /dev/null || true"]
+      test: ["CMD-SHELL", "curl -s http://localhost:9222/json/version > /dev/null && curl -s http://localhost:8787 > /dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
