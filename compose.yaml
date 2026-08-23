@@ -1,0 +1,28 @@
+name: gloria-headless
+
+services:
+  gloria-browser:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gloria-headless:latest
+    container_name: gloria-headless
+    environment:
+      - GLORIA_MCP_PORT=${GLORIA_MCP_PORT:-8787}
+      - GLORIA_DATA=${GLORIA_DATA:-/data}
+    volumes:
+      - gloria-headless-data:${GLORIA_DATA:-/data}
+    ports:
+      - "${GLORIA_MCP_PORT:-8787}:8787"
+    shm_size: '2gb'
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9222/json/version > /dev/null && curl -s http://localhost:8787 > /dev/null || true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  gloria-headless-data:
+    name: gloria-headless-data
