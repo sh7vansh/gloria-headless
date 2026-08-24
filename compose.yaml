@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: gloria-headless:latest
+    image: sh7vansh/gloria-headless:latest
     container_name: gloria-headless
     environment:
       - GLORIA_MCP_PORT=${GLORIA_MCP_PORT:-8787}

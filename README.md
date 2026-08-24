@@ -1,5 +1,6 @@
 # Gloria Headless
 
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sh7vansh%2Fgloria--headless-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sh7vansh/gloria-headless)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A containerized, headless Chromium environment designed specifically for AI agent automation via the Model Context Protocol (MCP). Unlike [Gloria](https://github.com/sh7vansh/gloria), which provides a full VNC-based desktop for simultaneous human and AI use, **Gloria Headless** is a lightweight, pure-API variant built strictly for background automation and server-side deployment.
@@ -26,19 +27,18 @@ AI     ───▶  MCP   (Port 8787)  ───▶  Headless Chromium  ──�
 ```bash
 git clone https://github.com/sh7vansh/gloria-headless.git
 cd gloria-headless
-docker compose up -d --build
+docker compose up -d
 ```
 
-### Option 2: Docker Run
+### Option 2: Docker Run (Prebuilt Multi-Arch Image)
 ```bash
-docker build -t gloria-headless .
 docker run -d \
   --name gloria-headless \
   -p 8787:8787 \
   -v gloria-headless-data:/data \
   --shm-size=2gb \
   --restart unless-stopped \
-  gloria-headless:latest
+  sh7vansh/gloria-headless:latest
 ```
 
 ### Endpoints
